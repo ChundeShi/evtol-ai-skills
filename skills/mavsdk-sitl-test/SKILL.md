@@ -10,7 +10,6 @@ MAVSDK: https://github.com/mavlink/MAVSDK
 PX4 Integration Tests: https://github.com/PX4/PX4-Autopilot/tree/main/test
 
 ## The Problem
-REDACTED has zero automated tests. Every bug (yaw inversion, land detector false positive, pitch flip, tumbling) was found through manual SITL flights. Regression testing is impossible without automation.
 
 ## The Solution
 MAVSDK (Python) provides a programmatic interface to:
@@ -107,7 +106,6 @@ tests/
 # .github/workflows/sitl_test.yml
 - name: SITL Regression Tests
   run: |
-    make px4_sitl gazebo-classic_REDACTED &
     sleep 30
     python -m pytest tests/ -v --timeout=120
 ```

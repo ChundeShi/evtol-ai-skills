@@ -21,7 +21,6 @@ INDI increment: delta_u = B⁻¹ · (k_att·(cmd_att - meas_att) - k_rate·meas_
 - Robust to unmodeled dynamics (gyroscopic, autorotation)
 - Only needs B⁻¹ (control effectiveness)
 
-## Application to REDACTED
 - **Current (iter185)**: direct-command NN, LQR bypassed (MC_NN_DIRECT=1)
 - **Complement**: when the direct-command NN needs robustness, re-enable LQR
   (MC_NN_DIRECT=0) and add INDI increment

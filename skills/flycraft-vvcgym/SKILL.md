@@ -1,6 +1,5 @@
 ---
 name: flycraft-vvcgym
-description: Fly-Craft / VVC-Gym (ICLR 2025) — goal-conditioned long-horizon fixed-wing UAV RL environment with multi-quality demonstration sets. KEY INSIGHT for REDACTED: plain PPO/SAC on long-horizon multi-goal problems yields NO beneficial effect — you need HER, GCBC-pretraining, or demonstrations. Directly addresses our 80s multi-phase profile (taxi→takeoff→cruise→vertical) curriculum collapse (iter198).
 trigger: long-horizon training failure, multi-phase curriculum, demonstration pretraining, HER, GCBC, goal-conditioned RL, phase jump collapse
 priority: medium
 ---
@@ -9,7 +8,6 @@ priority: medium
 
 Fly-Craft / VVC-Gym (Gong et al., ICLR 2025) is a goal-conditioned RL
 environment for fixed-wing UAV velocity-vector control — a MULTI-GOAL,
-LONG-HORIZON problem. This is structurally identical to REDACTED's 80s
 multi-phase profile (taxi→runway→takeoff→cruise→ascend→descend→land).
 
 Source: https://github.com/GongXudong/fly-craft + fly-craft-examples
@@ -32,7 +30,6 @@ VVC-Gym's solution: **goal-conditioned RL + demonstrations**:
   demonstrations, then fine-tune with RL
 - **Self-curriculum** (RIG, DISCERN) — automatically generate sub-goals
 
-## Apply to REDACTED
 
 ### 1. Demonstration pretraining (highest value, matches our DAgger plan)
 VVC-Gym shows demonstrations overcome long-horizon exploration. We have:
@@ -57,7 +54,6 @@ advanced variant (Track-2).
 
 ## NOT transferable
 
-- Fixed-wing velocity-vector control specifics (REDACTED is gyroplane;
   the phase coupling differs)
 - The exact VVC-Gym environment (JSBSim-style FDM, no autorotation,
   no ground contact, no teeter)
@@ -73,12 +69,9 @@ advanced variant (Track-2).
 
 ## Templates (cloned Aug 9)
 
-- `~/REDACTED/template/fly-craft/` — the VVC-Gym environment (Gymnasium,
   goal-conditioned fixed-wing FDM)
-- `~/REDACTED/template/fly-craft-examples/` — demo GENERATION + GCBC/HER
   training scripts, configs, demonstration sets. The `train_scripts/` and
   `demonstrations/` dirs are the reference for implementing GCBC pretraining
-  on REDACTED's 80s profile (R16, HIGH).
 
 **Reference workflow from fly-craft-examples** (for our GCBC implementation):
 1. Generate demonstrations: rollout the trajectory-following teacher (LQR or

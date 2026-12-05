@@ -159,11 +159,9 @@ crashes. Source: `~/Downloads/pitfalls.md`.
 > Prefer hierarchical: RL outputs set-points, classical controller executes
 > low-level control. Always keep safety fallback.
 
-## REDACTED-specific application
 
 This project has hit several of these pitfalls directly:
 
-| Pitfall | REDACTED instance | Fix applied |
 |---------|-------------------|-------------|
 | 1.4 Missing action-smoothness penalty | NN outputs oscillating wildly (iter33: cmd 0.52→0.76→0.23→neg) | Need action rate limiter |
 | 2.4 Observations not normalized | inv_std=995 on zero-variance channels | Cap inv_std at 10.0 (F4) |

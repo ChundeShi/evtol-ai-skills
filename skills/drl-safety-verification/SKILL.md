@@ -1,6 +1,5 @@
 ---
 name: drl-safety-verification
-description: Formal verification and safety assurance for DRL aerospace controllers — neural Lyapunov certificates, k-induction, reachability analysis. Invoke when designing safety layers, tilt limiter, OOD detection, or planning certification path for REDACTED.
 trigger: editing mc_nn_control.cpp safety layers, tilt limiter, OOD detection, rate-unsafe, failsafe design, certification planning
 priority: low
 ---
@@ -8,7 +7,6 @@ priority: low
 # DRL Safety Verification for Aerospace
 
 ## Context
-REDACTED is a **manned aircraft** (MTOM=216 kg, 1-seater). DRL controllers are inherently opaque — no formal guarantee that the NN won't produce dangerous commands in unseen states. Current safety layers (tilt limiter, OOD detection, rate-unsafe) are **ad-hoc heuristics** with no formal verification. This skill documents the path to certification-grade safety.
 
 ## Reference: Safe and Reliable Training of Learning-Based Aerospace Controllers
 **Paper**: Mandal et al., "Safe and Reliable Training of Learning-Based Aerospace Controllers", arXiv:2407.07088
@@ -22,7 +20,6 @@ Proves that a property holds for all reachable states:
 - **Inductive step**: if property holds for steps n..n+k-1, it holds for step n+k
 - Applied to DRL controllers: prove the NN never commands actions that violate safety constraints
 
-**REDACTED application**: Prove that for any valid observation (within training distribution), the NN never commands:
 - Rotor0 > 40 rad/s (structural limit)
 - Tilt > 45° (crash risk)
 - Simultaneous main rotor + front rotor saturation (loss of control authority)
@@ -33,7 +30,6 @@ A Lyapunov function V(x) that proves stability + a barrier function B(x) that pr
 - **Barrier**: B(x) ≥ 0 for all safe states, B(x) < 0 for unsafe states → system never enters unsafe region
 - **Neural**: learn V and B as neural networks, then verify them formally
 
-**REDACTED application**: 
 - Lyapunov certificate for hover stability (proves NN-controlled hover converges)
 - Barrier certificate for tilt limits (proves NN never exceeds 25° soft limit)
 - Combined: prove both stability AND safety simultaneously
@@ -44,7 +40,6 @@ Compute the set of all reachable states from a given initial condition:
 - Backward reachability: "From what states can the system reach a target?"
 - Used to verify no reachable state violates safety constraints
 
-**REDACTED application**: Compute reachable set from hover equilibrium — verify no reachable state has tilt > 45° or altitude < 0.
 
 ### Design-for-Verification Approach
 The paper advocates designing the controller AND the verification together:
@@ -53,9 +48,6 @@ The paper advocates designing the controller AND the verification together:
 3. Verify certificates formally (SMT solver or k-induction)
 4. If verification fails, add constraints and retrain
 
-**This is the opposite of REDACTED's current approach** — we add safety layers (tilt limiter, OOD) as post-hoc patches. The design-for-verification approach would embed safety in the training objective from P1.
-
-## Current REDACTED Safety Layers vs. Formal Verification
 
 | Layer | Current (Ad-hoc) | Formal (Target) |
 |-------|-------------------|-----------------|

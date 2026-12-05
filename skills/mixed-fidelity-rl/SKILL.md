@@ -1,6 +1,5 @@
 ---
 name: mixed-fidelity-rl
-description: Mixed-fidelity RL (MiFi RL, SESAR 2025) — pretrain in a cheap low-fidelity (LoFi) environment, then fine-tune in high-fidelity (HiFi) sim. KEY FINDING: off-policy methods (SAC/DDPG/TD3) get 24-37% higher HiFi reward and 16-20% less wall-clock vs pure-HiFi; on-policy (PPO) degrades. Replay-buffer transfer is the decisive mechanism. USE FOR: reducing REDACTED's expensive SITL-adjacent training cost.
 trigger: training cost reduction, LoFi pretraining, fidelity curriculum, replay buffer transfer, SAC warm-start from simplified env
 priority: medium
 ---
@@ -30,7 +29,6 @@ carry the LoFi replay buffer into HiFi, giving a BLENDED distribution of LoFi
 rather than relearns. On-policy methods discard past trajectories → cold start
 in the new reward landscape → worse.
 
-## Apply to REDACTED
 
 ### 1. LoFi = simplified env, HiFi = full env
 Our current training IS already a form of this: truncated taxi (35s) is
@@ -56,7 +54,6 @@ insight.
 - On-policy (PPO) — MiFi degrades it; we use SAC (off-policy, the best
   MiFi beneficiary)
 - Exact LoFi env design (they used simplified conflict-resolution dynamics;
-  our LoFi = simplified physics of the SAME REDACTED)
 
 ## Cross-references
 
@@ -64,4 +61,3 @@ insight.
 - `sac-training-deep-dive` — replay buffer management
 - `flycraft-vvcgym` — long-horizon + demonstrations
 - `rl-domain-randomization-at-scale` — DR for the HiFi stage
-- `REDACTED-parity-table` — LoFi must keep env↔C++ parity for deployment

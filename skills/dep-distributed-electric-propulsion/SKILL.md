@@ -3,7 +3,6 @@ name: "dep-distributed-electric-propulsion"
 description: >
   Distributed Electric Propulsion (DEP) design, analysis, and redundancy
   management from NASA X-57 Maxwell papers, AIAA DEP surveys, and Borer et al.
-  Use when (a) analyzing REDACTED's 5-rotor layout as a DEP architecture,
   (b) evaluating motor-failure redundancy and reconfiguration strategies,
   (c) sizing individual motors for cruise vs hover vs failure-mitigated flight,
   (d) assessing aero-propulsive coupling in multi-rotor configurations, or
@@ -16,7 +15,6 @@ description: >
 # Distributed Electric Propulsion (DEP) for Compound Rotorcraft
 
 ## When to use
-- Analyzing REDACTED's 5-rotor layout through the DEP lens.
 - Evaluating single-motor-failure redundancy (which motors can be lost safely?).
 - Sizing motors for multi-point design (hover + cruise + failure-mitigated).
 - Assessing aero-propulsive coupling (rotor-rotor interaction, rotor-airframe).
@@ -24,10 +22,8 @@ description: >
 - Designing reconfiguration logic for post-failure flight.
 
 ## When NOT to use
-- Single-motor aerodynamics (use `REDACTED-aero` or `autogyro-rotor-aero`).
 - Control allocation math (use `indi-control-allocation`).
 - RL training or reward shaping.
-- Ground dynamics (use `REDACTED-ground-dyn`).
 
 ## What is DEP?
 
@@ -42,35 +38,27 @@ Distributed Electric Propulsion uses **multiple small electric motors** instead 
 | Control authority | Limited | High (differential thrust) |
 | Noise | Concentrated | Distributed (lower per-source) |
 
-**REDACTED IS a DEP aircraft:** 1 main rotor + 4 front rotors = 5 distributed propulsion units with differential control authority for 6DOF.
 
 ## NASA X-57 Maxwell Lessons
 
 X-57 Mod IV: 14 high-lift cruise motors + 2 wingtip cruise motors.
 
-### Key Findings Applicable to REDACTED
 
-1. **Motor sizing for multiple design points:**
    - Cruise motors sized for efficient cruise (not takeoff).
    - High-lift motors sized for climb/approach (folded in cruise).
-   - **REDACTED parallel:** Main rotor sized for hover/lift; front rotors sized for attitude control + forward thrust. Different sizing drivers.
 
 2. **Redundancy through distribution:**
    - Loss of any single high-lift motor → remaining motors compensate via increased RPM.
    - Loss of a wingtip motor → asymmetric thrust requires rudder/aileron compensation.
-   - **REDACTED parallel:** Loss of one front rotor → B⁺ reallocation with 3 remaining (see §Failure Analysis below).
 
 3. **Aero-propulsive coupling:**
    - Prop wash over wing increases local lift (beneficial).
    - Prop-prop interaction can cause vibration/noise.
-   - **REDACTED parallel:** Front rotor wash interacts with main rotor inflow during transition; currently NOT modeled in env/SDF.
 
 4. **Thermal management:**
    - Multiple small motors = distributed heat rejection.
    - Battery pack thermal management is the bottleneck.
-   - **REDACTED parallel:** 5 ESCs + 5 motors + battery pack all need thermal margins for sustained hover.
 
-## DEP Redundancy Analysis for REDACTED
 
 ### Motor Criticality Matrix
 
@@ -131,7 +119,6 @@ For DEP, each motor is sized for its **specific role**, not for worst-case all-m
 
 ### Battery Architecture for DEP
 
-| Architecture | Pros | Cons | REDACTED Fit |
 |-------------|------|------|-------------|
 | Single pack, common bus | Simple, light | Single point of failure | ❌ Not SC-VTOL Enhanced compliant |
 | Dual pack, cross-connected | Redundant, balanced | Heavier, more complex | ✅ Recommended for manned flight |
@@ -150,7 +137,6 @@ For Enhanced category (commercial/passenger):
 - `indi-control-allocation` — QP-based allocation with failure reconfiguration
 - `easa-scvtol-certification` — Redundancy requirements for Enhanced category
 - `aircraft-design-oer` — Top-level sizing framework
-- `REDACTED-aero` — Individual motor aero parameters
 - `rotorcraft-aero-effects` — Aero effects checklist (coupling items marked ❌)
 - AGENTS.md Thrust Conventions (L85–L93) — T/W requirements
 - FLAWS Gate-0 (FL-L895) — Authority budget at hover

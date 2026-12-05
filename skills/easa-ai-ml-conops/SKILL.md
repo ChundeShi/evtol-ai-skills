@@ -4,7 +4,6 @@ description: >
   EASA AI/ML Concept of Operations (2023) and W-shaped ML assurance lifecycle
   for flight-critical neural network controllers. Use when (a) planning NN
   certification evidence, (b) defining training-data requirements, (c) assessing
-  OOD detection / runtime monitoring compliance, (d) mapping REDACTED's NN to
   EASA ML assurance levels, or (e) designing verification/validation strategy
   for learned controllers. Complements certification-gating (stage-gate flow)
   and easa-scvtol-certification (airworthiness spec). NOT for RL hyperparameter
@@ -14,7 +13,6 @@ description: >
 # EASA AI/ML Concept of Operations for Flight-Critical NN
 
 ## When to use
-- Planning certification evidence for REDACTED's NN controller.
 - Defining training data quality/completeness requirements.
 - Designing OOD detection and runtime monitoring per EASA guidance.
 - Mapping NN development lifecycle to EASA W-shaped assurance.
@@ -49,14 +47,12 @@ Operation & Monitoring     ←→    Continuous Monitoring
 | **ML-B** | Safety-critical with independent backup | W-shape with sampling-based verification |
 | **ML-C** | Non-safety-critical advisory | Simplified assurance; functional testing |
 
-**REDACTED mapping:**
 - NN in Powered-Mode (§8.4): **ML-B** (PID backup exists per §8.4.2 heterogeneous redundancy).
 - NN in Auto-Mode (hot standby): **ML-C** (advisory/observer role).
 - LQR safety layer: Not ML (classical optimal control, standard DO-178C path).
 
 ## Training Data Requirements (EASA ConOps §5.3)
 
-| Requirement | Description | REDACTED Status |
 |-------------|-------------|----------------|
 | **Representativeness** | Training data covers the Operational Design Domain (ODD) | ⚠️ Partial — env lacks parasitic drag, ground effect, translational lift (rotorcraft-aero-effects checklist) |
 | **Completeness** | All failure modes and edge cases represented | ❌ Gap — F212 grounded-yaw singularity not in training distribution |
@@ -72,7 +68,6 @@ Required for ML-B:
 3. **Performance monitoring:** detect degradation vs expected behavior.
 4. **Fallback activation:** switch to backup controller when OOD detected.
 
-**REDACTED implementation status:**
 - Input monitoring: P0-2 OOD guard (armed + throttle=0 + !traj_en → zero outputs). Partial.
 - Output monitoring: P3 safety layers (tilt envelope, rate limiters, GS gate). Implemented.
 - Performance monitoring: ❌ Not implemented (no real-time NN output quality metric).
@@ -80,7 +75,6 @@ Required for ML-B:
 
 ## Verification & Validation Strategy
 
-| V&V Activity | EASA Requirement | REDACTED Equivalent |
 |-------------|-----------------|-------------------|
 | Unit testing | Component-level correctness | Parity suites (8/8), self-check mutation |
 | Integration testing | Interface correctness | test_action_pipeline_parity (needs tautology fix) |
@@ -100,9 +94,7 @@ Required for ML-B:
 | Tautological verification | F273: `x == x` parity test | Static-analysis rewrite + mutation self-check |
 
 ## Cross-references
-- `certification-gating` — Stage-gate evaluator (REDACTED-native)
 - `easa-scvtol-certification` — Airworthiness specification
-- `REDACTED-nn-protective-layers` — P3 safety layers implementation
 - `swift-obs-design` — Observation space design
 - AGENTS.md §2.0.1 — NN control algorithm (aggregate setpoint-deviation)
 - AGENTS.md §8.4 — Hybrid Control Architecture

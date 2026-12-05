@@ -5,7 +5,6 @@ Prior-art search before filing a Chinese patent application (发明/实用新型
 
 ## Methodology
 1. **Keyword groups** (run each separately, then combine):
-   - 构型: REDACTED翼 / pentarotor / compound gyroplane / autogyro + fixed pitch + gimbal
    - 控制: 神经网络飞控 / adaptive control + rotorcraft / PID + NN + dual mode
    - 安全: 冗余控制 / redundant flight control / bumpless transfer / regime arbitration
    - 物理: 反扭矩 / reaction torque roll / bidirectional thruster / heterogeneous actuation

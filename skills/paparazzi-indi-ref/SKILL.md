@@ -1,6 +1,5 @@
 ---
 name: paparazzi-indi-ref
-description: Paparazzi UAV Incremental Nonlinear Dynamic Inversion (INDI) attitude stabilization for helicopters — reference for REDACTED's low-level attitude control layer (complement to NN outer loop).
 ---
 
 # Paparazzi INDI Reference
@@ -18,7 +17,6 @@ delta_u = B⁻¹ · (k_att · (cmd_att - meas_att) - k_rate · meas_rate)
 - Robust to unmodeled dynamics (gyroscopic, autorotation)
 - Only needs the control effectiveness matrix B⁻¹
 
-## Application to REDACTED
 - Complement to the NN outer loop (NN outputs attitude references)
 - The LQR already provides attitude stabilization; INDI could add
   incremental robustness
@@ -30,7 +28,6 @@ delta_u = B⁻¹ · (k_att · (cmd_att - meas_att) - k_rate · meas_rate)
 - Reference only (not implemented). LQR is the current attitude inner loop.
 
 ## Paparazzi INDI core (extracted from cloned source Aug 7)
-Local clone: ~/REDACTED/template/paparazzi
 Key file: sw/airborne/firmwares/rotorcraft/stabilization/stabilization_attitude_heli_indi.c
 
 ### Control law structure
@@ -46,7 +43,6 @@ Key file: sw/airborne/firmwares/rotorcraft/stabilization/stabilization_attitude_
 6. **Steady-state offset**: non-zero roll/pitch setpoint in hover (heli drifts
    otherwise) — `sp_offset_roll/pitch`
 
-### Key insight for REDACTED (INDI+LQR hybrid, indi-lqr-hybrid skill)
 - INDI uses INCREMENTAL control (delta from actuator model), not absolute
 - Complement to direct-command NN: after the NN outputs motor speeds, an
   INDI increment term could compensate unmodeled dynamics

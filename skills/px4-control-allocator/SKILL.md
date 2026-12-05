@@ -10,7 +10,6 @@ PX4 Control Allocator: `PX4-Autopilot/src/modules/control_allocator/`
 Actuator Effectiveness: `PX4-Autopilot/src/modules/control_allocator/matrices/`
 
 ## The Problem
-REDACTED's current pipeline:
 ```
 mc_nn_control (50 Hz) → actuator_motors ← control_allocator (250 Hz)
 ```
@@ -82,6 +81,5 @@ param set CA_AIRFRAME 2  # Custom airframe
 ## Migration Path
 1. Train NN with thrust/torque action space (requires env change)
 2. Implement thrust/torque publishing in mc_nn_control.cpp
-3. Configure control_allocator with REDACTED geometry
 4. Remove `control_allocator stop` from .post script
 5. Verify in SITL: NN outputs thrust/torque → allocator produces motor commands → same flight behavior

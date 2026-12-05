@@ -1,7 +1,6 @@
 ---
 name: computational-engineering
 description: >
-  Optimization-driven sizing/co-design for REDACTED ("compute, don't assign",
   PicoGK/LEAP-71-inspired, parameter-level). Use when a physical parameter must
   be FOUND, not guessed: rotor placement (y_arm), ct/km, teeter constants,
   thrust limits, authority margins. Composes with loop-engineering (campaign =
@@ -31,7 +30,6 @@ description: >
 
 ## Procedure (one Loop per campaign)
 1. GRAPH: bounds, constraints, blast radius. Load Source-1 regulatory bounds
-   from skills/REDACTED-china-certification/SKILL.md and encode as INVIOLABLE.
 2. OBJECTIVE: proxy metric from an existing probe + constraint penalties.
 3. MAKER: run optimizer (detached if >30 min; foreground otherwise).
 4. CHECKER tier-1 (proxy): converged? constraints satisfied?
@@ -45,9 +43,7 @@ description: >
   optimized authority value to SITL.
 - One objective per campaign (the "one variable" rule).
 - Foreground budget ≤40 min; longer runs detached with the poll pattern.
-- REDACTED_params.py is editable (injection point); vehicle_params.yaml is not.
 
 ## Cross-references
 - AGENTS.md: SIZING SOURCES (two-source rule)
-- skills/REDACTED-china-certification/: Source 1 — regulatory hard bounds
 - Pilot: rl/scripts/optimization/optimize_y_arm.py

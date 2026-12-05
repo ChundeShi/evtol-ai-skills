@@ -13,7 +13,6 @@ Verified against:
 - **FlySky official manual** (manualslib.com page 19, "Sticks Mode" section)
 - **FlySky official product page**: https://www.flysky-cn.com/i6s-jiemian
 
-## Mode 2 (factory default, what REDACTED uses)
 
 Per FS-i6S manual page 19, Mode 2 binds sticks as:
 
@@ -40,12 +39,9 @@ FS-i6S has two momentary push buttons on the back face:
 
 These are momentary: value = 1.0 while pressed, 0.0 otherwise. Suitable
 for mode toggles, momentary actions (e.g., reset, trigger), or modifier
-(Shift) keys. REDACTED does NOT currently use BC/BD — pitch_att is on
-the AUX1 knob (see REDACTED function assignment below). An earlier
 design used BC as a surge↔pitch_att modifier but it was reverted because
 latching surge prevented simultaneous surge + pitch_att control.
 
-## Mode 1 / 3 / 4 differences (reference only — REDACTED uses Mode 2)
 
 | Mode | Left X | Left Y | Right X | Right Y |
 |------|--------|--------|---------|---------|
@@ -79,14 +75,11 @@ param set RC_MAP_PITCH 2       # reads CH2 = Right Y
 2. **Function assignment** (PX4 params): which channel carries which *function*
    (yaw, roll, throttle, pitch, aux1, aux2). This is fully configurable.
 
-### REDACTED's custom function assignment (Jul 21)
 
-REDACTED uses a NON-STANDARD function assignment that diverges from drone/heli
 Mode 2 conventions. The hardware binding stays the same (FS-i6S Mode 2), but
 the function-to-channel mapping is customized:
 
 ```bash
-# REDACTED custom (see concept.txt §4.1 and rc-decoupled-6dof skill):
 param set RC_MAP_THROTTLE 3   # CH3 = Left Y   → heave (matches default)
 param set RC_MAP_YAW 1         # CH1 = Right X  → yaw (NON-DEFAULT: was 4)
 param set RC_MAP_PITCH 2       # CH2 = Right Y  → surge (X translation)
@@ -146,7 +139,6 @@ That's incorrect — CH3 = Left Y (vertical) for throttle, CH4 = Left X
 
 ## Cross-references
 
-- `rc-decoupled-6dof` skill: REDACTED's 6DOF channel-to-function mapping
   (CH3→heave, CH1→yaw, CH2→surge, CH4→sway, CH5→pitch_att, CH6→roll)
 - `concept.txt §4.1`: Project-level decoupled mapping spec
 - `5230_gz_pentacopter`: Airframe init script that sets `RC_MAP_*` params

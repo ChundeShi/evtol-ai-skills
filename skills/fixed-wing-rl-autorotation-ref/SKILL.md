@@ -1,19 +1,16 @@
 ---
 name: fixed-wing-rl-autorotation-ref
-description: Fixed-wing RL training references applicable to REDACTED autorotation — energy-management RL (dynamic soaring), GPU-accelerated FDM platforms (NeuralPlane), curriculum-guided staged training, JSBSim-based envs, and RL+classical hybrid architectures. USE FOR: autorotation descent/glide path learning, energy-state observation design, staged curriculum for autorotation phases, GPU-parallel training infrastructure.
 trigger: autorotation reward/obs design, energy management terms, curriculum staging for descend/land phases, GPU-parallel training, fixed-wing RL patterns
 priority: medium
 ---
 
 ## Context
 
-REDACTED autorotation = UNPOWERED main rotor energy management (rotor RPM
 sustained by airflow = forward_speed + descent_rate per AutorotationMotorModel).
 Fixed-wing RL research is directly relevant because BOTH are energy-
 management problems over a glide path. This skill catalogs the most
 applicable fixed-wing RL work and how to use it.
 
-## Priority picks for REDACTED autorotation
 
 ### 1. Dynamic soaring RL — energy management (HIGHEST VALUE)
 **Paper**: "Human-in-the-loop reinforcement learning for dynamic soaring" (2025)
@@ -22,7 +19,6 @@ unpowered flight. Dynamic soaring extracts energy from wind shear; autorotation
 extracts energy from descent airflow. **Mathematically isomorphic** — same
 energy-state dynamics, same "manage total energy to maintain rotor RPM" problem.
 
-**Apply to REDACTED**:
 - Rewrite descend/land reward as ENERGY-STATE tracking, not just vz tracking:
   `E_total = m·g·z + ½·m·v² + ½·I·Ω²` (gravitational + kinetic + rotor rotational)
 - Reward maintaining `Ω ≈ 27.5 rad/s` (autorotation sustain) as a FUNCTION of
@@ -35,7 +31,6 @@ energy-state dynamics, same "manage total energy to maintain rotor RPM" problem.
 Updraft Exploitation by Fixed-Wing UAVs" (2025)
 Adding an energy-related state to the observation improved updraft exploitation.
 
-**Apply to REDACTED**: add explicit energy terms to the 26-D obs:
 - `rotor_energy = ½·Izz·Ω²` (or just Ω — already in obs[19])
 - `total_energy_rate = d/dt(m·g·z + ½·m·v²)` — the NN can see whether the
   descent is building or draining rotor RPM
@@ -46,7 +41,6 @@ Adding an energy-related state to the observation improved updraft exploitation.
 Layered architecture (Control/Planning/SingleCombat/MultiCombat), GPU-parallel
 flight dynamics (~0.2s per million-step sim). Cessna 172P/F16 models.
 
-**Apply to REDACTED**:
 - Our env is CPU torch batched (16 envs, ~115 fps). NeuralPlane shows GPU
   parallelization path if we need 1000+ envs for autorotation curriculum
 - Layered Control + Planning architecture is the model for curriculum stages:
@@ -59,7 +53,6 @@ autopilots" (Eng. Appl. Artif. Intell., 2026)
 Serialized PPO + difficulty-coefficient matrix to solve sparse-reward
 convergence. Validated in JSBSim.
 
-**Apply to REDACTED**: this is the formal version of our curriculum approach
 (iter189-190). The difficulty matrix idea maps directly:
 - Difficulty 0: hover trim only (direct-command 500k achieved this)
 - Difficulty 1: forward taxi (iter189 bonus — in progress)
@@ -72,7 +65,6 @@ convergence. Validated in JSBSim.
 17-D continuous state (position/attitude/velocity), Cessna172P/F15/A320 tasks
 (HeadingControl, TurnHeadingControl). Optional FlightGear visualization.
 
-**Apply to REDACTED**: state space definition reference for our 26-D obs design
 and for a JSBSim-based high-fidelity autorotation validation env (complementary
 to Gazebo SITL).
 
@@ -82,7 +74,6 @@ to Gazebo SITL).
 algorithms (PPO/SAC/DDPG/MPC/PID/ADP), FAULT INJECTION (surface loss, engine
 failure).
 
-**Apply to REDACTED**: the fault/damage injection pattern is directly useful
 for autorotation EMERGENCY training — train the NN on main-rotor power loss
 mid-cruise (the future safety case in `autorotation-rl`). Pure NumPy core
 matches our lightweight env philosophy.
@@ -93,7 +84,6 @@ Field Experiments" (IEEE TNNLS, 2023)
 RL attitude controller validated in real flight; smooth actuator outputs even
 for aggressive maneuvers.
 
-**Apply to REDACTED**: reward design for smooth actuator outputs (small action
 delta penalty) — relevant to autorotation where rotor RPM changes must be
 gentle (transient reaction torque F27/F28).
 
@@ -102,14 +92,11 @@ gentle (transient reaction torque F27/F28).
 UAV Attitudes" (2025)
 TD3 RL agent + NDI inner loop for robustness under model uncertainty.
 
-**Apply to REDACTED**: matches our RL + LQR safety-layer hybrid (ADR-010).
 Confirms the hybrid pattern used in `indi-lqr-hybrid` / `two-wheeled-leg-rough-terrain`.
 
 ## Templates / local copies
 
-- `~/REDACTED/template/rotorpy/` — Python multirotor gym env, batch dynamics,
   domain randomization (cloned earlier). Candidates for porting to autorotation
-- `~/REDACTED/template/RL_CrossCountrySoaring/` — soaring RL (energy management)
 - NeuralPlane / Gym-JSBSim / TensorAeroSpace — NOT cloned yet; clone on demand
   for GPU-parallel or fault-injection work
 

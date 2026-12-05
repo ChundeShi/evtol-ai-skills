@@ -3,15 +3,12 @@ name: "naca-autogyro-jump-takeoff"
 description: >
   NACA autogyro jump-takeoff theory and ground-effect rotor dynamics from
   NACA-TN-582, NACA-TN-2685, and related reports. **SCOPE GUARD (AGENTS.md):
-  REDACTED is FIXED-PITCH (no collective/cyclic) — a literal collective-based
   jump takeoff is architecturally impossible. This skill applies only the
   ENERGY / GROUND-EFFECT / 2:1-RESONANCE theory, mapped to the F254 vertical-lift
   arc (motor hover-restore lift), NOT a collective jump.** Use when (a) analyzing
-  REDACTED's vertical-lift spin-up/liftoff physics (F254-F268 arc), (b) sizing
   pre-rotation energy storage for jump takeoff, (c) modeling ground effect on
   rotor thrust during liftoff transition, or (d) understanding the Ω≈16-19
   chaotic bifurcation regime (F234-F237). Complements autogyro-rotor-aero
-  (cruise autorotation) and REDACTED-ground-dyn (wheel friction). NOT for
   cruise-phase aerodynamics or RL training.
 ---
 
@@ -26,14 +23,12 @@ description: >
 
 ## When NOT to use
 - Cruise-phase autorotation (use `autogyro-rotor-aero`).
-- Wheel friction / contact dynamics (use `REDACTED-ground-dyn`).
 - RL reward shaping or curriculum design.
 
 ## Jump Takeoff Physics (NACA-TN-582)
 
 A jump takeoff stores kinetic energy in the rotor during ground pre-rotation,
 then releases it as instantaneous lift when the clutch disengages (or in
-REDACTED's case, when the motor transitions from velocity-command to
 thrust-producing mode).
 
 ### Energy balance
@@ -44,7 +39,6 @@ E_lift  = ∫ T(h) dh  from h=0 to h=h_jump       [work against gravity]
 T(h)    = ct · Ω(h)² · f_ground_effect(h)        [thrust with ground effect]
 ```
 
-For REDACTED (Izz=241.2 kg·m², ct=3.3, MTOM=REDACTED25 kg):
 - At Ω=23.29 rad/s (hover): E_rotor = ½ × 241.2 × 23.29² = 65,340 J
 - Weight = 1790 N; hover thrust = 1790 N at Ω=23.29
 - Jump height from energy alone (no ground effect, no drag): h = E_rotor / W ≈ 36 m
@@ -58,7 +52,6 @@ Ground effect increases rotor thrust at low altitude:
 T_ground / T_free_air = 1 / (1 - (R/4h)²)     [simplified image theory]
 ```
 
-Where R = rotor radius (6 m for REDACTED), h = height above ground.
 
 | h (m) | T_ground/T_free | Effect |
 |-------|----------------|--------|
@@ -75,7 +68,6 @@ NACA-TN-582 recommends pre-rotation to **80-90% of hover RPM** before release:
 - Too low: insufficient energy for clean liftoff → prolonged ground contact → yaw drift.
 - Too high: excessive gyroscopic coupling during release → pitch/roll transient.
 
-For REDACTED: hover Ω = 23.29 rad/s → recommended pre-spin (if a jump were
 possible) = 18.6-20.9 rad/s. Current MC_NN_GS_A0=0.5 targets 20 rad/s (86% of
 hover) — consistent with the NACA 80-90% band and with the F279.56 sub-hover
 recoverable regime (drag < kinetic cap). Do NOT chase ≈100% hover pre-spin:
@@ -96,7 +88,6 @@ regime where:
 2. Shift pre-spin target away from the 2:1 resonance band (Ω < 16 or Ω > 22).
 3. Soften the clutch/release transition (slew the GS ramp through the band faster).
 
-## Application to REDACTED Vertical-Lift Arc
 
 | F-entry | NACA Theory Connection |
 |---------|----------------------|
@@ -119,8 +110,6 @@ regime where:
 
 ## Cross-references
 - `autogyro-rotor-aero` — Cruise autorotation dynamics (Leishman Ch.6)
-- `REDACTED-ground-dyn` — Wheel friction and contact dynamics
-- `REDACTED-aero` — Project-specific aero parameters (ct, km, CONST, CONST)
 - `ground-resonance-stability` — Coleman diagram and lead-lag stability
 - `rotorcraft-aero-effects` — Aero effects checklist (ground effect marked ❌)
 - FLAWS F234-F237 (FL-L2452–L2475) — Spin-up arc characterization

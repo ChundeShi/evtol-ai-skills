@@ -10,7 +10,6 @@ d3rlpy: https://github.com/takuseno/d3rlpy
 CQL (Conservative Q-Learning): Kumar et al., NeurIPS 2020
 
 ## The Problem
-REDACTED training starts from random weights. The first 500K steps are pure exploration — crashes, negative rewards, no useful behavior. Manual flight data from QGC contains expert demonstrations that could bootstrap the NN.
 
 ## The Solution
 1. Extract (observation, action, reward, next_obs) transitions from ULOG files

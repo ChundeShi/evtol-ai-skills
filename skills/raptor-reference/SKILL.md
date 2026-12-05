@@ -8,7 +8,6 @@ priority: medium
 `mc_raptor` is PX4's official NN-based flight control module. Unlike `mc_nn_control` (custom), this is first-party PX4 — maintained upstream, documented, and tested. It uses meta-imitation learning + system identification for zero-shot sim-to-real transfer. If `mc_nn_control` remains blocked, this is the fallback architecture.
 
 ## Local Path
-`~/REDACTED/skills/raptor-reference/repo/` (symlink to PX4-Autopilot/src/modules/mc_raptor)
 
 ## Key Files
 
@@ -21,8 +20,6 @@ priority: medium
 | `module.yaml` | PX4 module metadata |
 
 ## Actionable Patterns
-1. **Zero-shot sim-to-real**: RAPTOR uses meta-learning to generalize from simulation to real flight without fine-tuning. If REDACTED's direct RL approach stalls, this is the alternative paradigm.
-2. **Policy library**: RAPTOR maintains a library of pre-trained policies for different platform types — a model for REDACTED's eventual multi-phase policy management.
 3. **rl_tools integration**: RAPTOR integrates `rl_tools` for fast C++ inference — may be more performant than ManualInference.
 
 ## Comparison with mc_nn_control

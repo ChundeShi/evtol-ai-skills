@@ -3,7 +3,6 @@ name: "indi-control-allocation"
 description: >
   Incremental Nonlinear Dynamic Inversion (INDI) and QP-based control
   allocation for over-actuated rotorcraft with reversible motors. Use when
-  (a) designing or analyzing the B⁺ pseudoinverse allocation for REDACTED's
   5-rotor differential-RPM system, (b) handling asymmetric saturation
   constraints (±176.8/+250 rad/s front rotors), (c) considering INDI as an
   alternative to the current LQR+B⁺ architecture, or (d) analyzing motor
@@ -14,7 +13,6 @@ description: >
   the Powered-Mode NN path except the LQR"): INDI as an inner loop and a QP
   allocator REPLACING the deployed B⁺ are REJECTED for deployment — the LQR is
   always-on full-authority and B⁺ is the parity-contract allocation (ADR-010/
-  ADR-019, REDACTED-parity-table). This skill is ANALYSIS / verification
   reference ONLY: B⁺ coefficient checks, asymmetric-saturation insight, and
   failure-margin computation. Do NOT implement its "Future Architecture
   Upgrade" section.**
@@ -34,9 +32,6 @@ description: >
 - Physics modeling or SDF parameter changes.
 - NN architecture decisions.
 
-## Background: Why Allocation Matters for REDACTED
-
-REDACTED is **over-actuated**: 5 motors produce 4 DOF (heave via main rotor, roll/pitch/yaw via front differentials). The allocation problem is:
 
 ```
 Given desired wrench w_des = [Fz, Mx, My, Mz]ᵀ,
@@ -88,7 +83,6 @@ Instead of inverting the full nonlinear model, INDI linearizes **incrementally**
 u_new = u_old + Δu
 ```
 
-**Advantages for REDACTED:**
 - Naturally handles the RPM→thrust nonlinearity (f(u) = ct·u·|u|) by working in increments.
 - Sensor-based: uses measured angular acceleration feedback instead of model prediction.
 - Robust to model uncertainty (the increment cancels steady-state errors).
@@ -102,7 +96,6 @@ For bidirectional front rotors with f(u) = ct·u·|u|:
 ΔT_i = 2·ct·|u_i|·Δu_i
 ```
 
-The incremental effectiveness matrix varies with operating point. At hover (fronts near zero): ∂f/∂u ≈ 0 → **singularity**. This is exactly the regime where REDACTED has authority problems (F266: fronts near-centered at liftoff).
 
 **Mitigation:** Add a minimum-gain floor or switch to direct thrust allocation near zero RPM.
 
@@ -148,7 +141,6 @@ If R1 fails (CCW, lower-right, y=−0.28):
 
 Main rotor failure → autorotation (already designed per concept.txt §4). No allocation change needed; front rotors continue providing attitude control during descent.
 
-## Application to REDACTED
 
 ### Immediate Value (no code change)
 1. **Verify B⁺ coefficients analytically** using the QP formulation as ground truth.
@@ -177,7 +169,6 @@ Main rotor failure → autorotation (already designed per concept.txt §4). No a
 - `px4-control-allocator` — PX4 standard allocation pipeline
 - `lqr-cpp-implementation` — Current LQR implementation
 - `rotorcraft-lqr-design` — LQR gain design methodology
-- `REDACTED-parity-table` — B⁺ coefficient verification
 - `dep-distributed-electric-propulsion` — DEP redundancy analysis
 - AGENTS.md §LQR Authority Spec — Current allocation architecture
 - FLAWS F73 (FL-L105) — yaw_du sign inversion (B⁺ dM_z allocation history)

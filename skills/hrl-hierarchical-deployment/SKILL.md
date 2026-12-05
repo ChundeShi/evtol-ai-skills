@@ -1,6 +1,5 @@
 ---
 name: hrl-hierarchical-deployment
-description: Hierarchical RL for adaptive skill deployment (ICRA 2023) — high-level policy selects among diverse low-level skills. Invoke when designing autorotation↔powered transition, multi-policy blending, or hierarchical control for REDACTED.
 trigger: designing autorotation↔powered transition, multi-policy blending, hierarchical control architecture, evaluating cc-DRL convex combination, skill selection mechanism
 priority: medium
 ---
@@ -36,9 +35,7 @@ The high-level policy's skill selection provides semantic meaning:
 - "The agent chose the fast skill because the path is clear"
 This is more explainable than a monolithic policy's opaque decisions.
 
-## Relevance to REDACTED
 
-| Dimension | hrl-nav | REDACTED | Match |
 |-----------|---------|----------|-------|
 | Hierarchy | High-level selects low-level | Single monolithic policy | Different |
 | Skill diversity | Different reward → different behavior | Different curriculum phase → different behavior | Similar concept |
@@ -46,10 +43,8 @@ This is more explainable than a monolithic policy's opaque decisions.
 | Explainability | Skill selection is interpretable | NN output is opaque | hrl-nav advantage |
 | Vehicle | Ground navigation | Compound gyroplane | Different domain |
 
-## What REDACTED Can Borrow
 
 ### 1. Autorotation ↔ Powered Transition (Post-P9)
-REDACTED has two natural "modes":
 - **Autorotation mode**: rotor0 unpowered, front rotors provide forward thrust, lift from autorotation
 - **Powered mode**: rotor0 at hover RPM, front rotors provide differential control
 
@@ -62,10 +57,8 @@ Current approach: single policy handles both modes (concept-note §5 says "no di
 **Mitigation**: The high-level policy could output a continuous blending weight α ∈ [0,1] instead of a discrete switch: `action = α * Policy_auto(obs) + (1-α) * Policy_powered(obs)`. This is the cc-DRL convex combination approach (see `drl-flight-control` skill, Reference 1).
 
 ### 2. Explainability via Skill Attribution
-If REDACTED logs which "behavior pattern" the NN is exhibiting (e.g., "climbing", "cruising", "turning"), this provides pilot-readable telemetry. Not a separate policy — just a classifier on top of the NN's observation-action mapping.
 
 ### 3. Diverse Reward Training
-hrl-nav trains multiple policies with diverse rewards simultaneously. For REDACTED, this could mean:
 - Train P1-P9 policies in parallel (instead of sequentially)
 - Use the best-performing policy for each phase
 - Blend policies at phase transitions
@@ -84,5 +77,4 @@ hrl-nav trains multiple policies with diverse rewards simultaneously. For REDACT
 
 ## Related Skills
 - `drl-flight-control`: cc-DRL convex combination (Reference 1) — similar multi-policy blending
-- `curriculum-learning-robotics`: Sequential curriculum (REDACTED's current approach)
 - `flycraft-curriculum`: Goal-conditioned curriculum for fixed-wing

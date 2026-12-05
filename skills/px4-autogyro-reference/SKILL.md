@@ -1,6 +1,5 @@
 ---
 name: px4-autogyro-reference
-description: PX4 Autogyro reference — runway takeoff/landing and cruise are in AUTOROTATION (non-powered rotor). ThunderFly Auto-G2 (2-axis gimbal rotor head). Confirms REDACTED's main rotor autorotates during runway phases → no motor torque, teeter absorbs gyroscopic torque (M_p=L_q=0).
 ---
 
 # PX4 Autogyro Reference
@@ -24,19 +23,14 @@ NOT powered during these phases. This confirms:
 - Autopilot: Holybro pix32 / CUAV nano
 - Larger landing gear
 
-## Design relevance to REDACTED
-1. **2-axis gimbal rotor head** (like REDACTED's teeter gimbal) is the control
    mechanism — the rotor tilts for attitude, blade pitch is fixed
 2. **Autorotation phases**: takeoff/landing/cruise use freewheeling rotor —
-   REDACTED's runway phases should be autorotation (no main-rotor motor torque)
 3. **Control allocation**: how PX4 maps attitude to the gimbal tilt
 
 ## Limitations
 - PX4 autogyro support is EXPERIMENTAL (no dedicated maintainer)
-- REDACTED uses NN control (not PX4 PID), but the airframe/autogyro physics
   insights apply
 
-## REDACTED status
 - iter184: M_gyro removed — main rotor autorotates during runway takeoff,
   teeter absorbs gyroscopic torque (matches this reference)
 - Retraining from 500k takeoff checkpoint

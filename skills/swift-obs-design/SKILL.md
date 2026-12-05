@@ -10,7 +10,6 @@ UZH RPG "Swift: On-board Agile Drone Racing via Deep RL" (Science Robotics, 2023
 https://github.com/uzh-rpg/agile_flight
 
 ## The Problem
-REDACTED's 19D observation is missing actuator state:
 ```
 obs = [pos_err(3), vel(3), quat(4), ang_vel(3), target_vel(3), target_ang_vel(3)]
 ```
@@ -62,7 +61,6 @@ predicted_state = self._predict_state(tau)
 ```
 
 ## Key Insight
-Every successful RL-to-real drone project (Swift, ACRO, Neuroflight) includes motor RPMs and last_action in the observation. REDACTED is the only one that doesn't — this is why the NN cannot learn to compensate for motor lag.
 
 ## Impact
 - NN gains awareness of actuator state (fixes "blind to own thrust" problem)

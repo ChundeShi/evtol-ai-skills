@@ -8,7 +8,6 @@ description: >
   coupling stability via the Coleman diagram, (c) sizing landing gear
   stiffness/damping to avoid resonance, or (d) evaluating teeter/hinge
   parameters against known instability boundaries. Complements
-  REDACTED-ground-dyn (friction/contact) and naca-autogyro-jump-takeoff
   (jump takeoff physics). NOT for airborne dynamics or RL training.
 ---
 
@@ -23,7 +22,6 @@ description: >
 
 ## When NOT to use
 - Airborne flight dynamics (use `rotorcraft-aero-effects`).
-- Wheel friction tuning (use `REDACTED-ground-dyn`).
 - RL training or NN architecture.
 
 ## What is Ground Resonance?
@@ -54,11 +52,7 @@ Frequency (rad/s)
 
 **Instability occurs where the regressive blade mode crosses the body mode.** The crossing region is unstable unless sufficient damping exists in both modes.
 
-### Application to REDACTED
 
-REDACTED does NOT have classical lead-lag hinges. However, the **teeter/gimbal** provides a similar degree of freedom:
-
-| Classical helicopter | REDACTED equivalent |
 |---------------------|-------------------|
 | Lead-lag hinge | Teeter X/Y gimbal (spring-centered, k=10000, d=1540) |
 | Lead-lag damper | Teeter damping (1540 N·m·s/rad) |
@@ -105,7 +99,6 @@ For stability at the crossing:
 
 Where ζ_lag is the lead-lag (or teeter) damping ratio and ζ_body is the body-mode damping ratio.
 
-**REDACTED teeter damping:** ζ = d/(2√(kI)) = 1540/(2√(10000×120.6)) = 0.70 → well-damped for the teeter mode alone. But the **body yaw damping on wheels** depends on mu2 and contact dynamics, which are poorly characterized.
 
 ## Diagnostic Checklist
 
@@ -124,7 +117,6 @@ When suspecting ground resonance in SITL:
 
 ## Mitigation Strategies
 
-| Strategy | Applicability to REDACTED | Effort |
 |----------|--------------------------|--------|
 | Increase teeter damping | ✅ Already ζ=0.70; further increase possible | Low |
 | Add lead-lag damper | ❌ No lead-lag hinge; teeter serves this role | N/A |
@@ -135,10 +127,8 @@ When suspecting ground resonance in SITL:
 | Fix solver (bullet_featherstone) | ⚠️ Shared infra; ADR-056 moved to 100-iter | High |
 
 ## Cross-references
-- `REDACTED-ground-dyn` — Wheel friction and contact parameters
 - `naca-autogyro-jump-takeoff` — Jump takeoff physics (2:1 resonance connection)
 - `autogyro-rotor-aero` — Teeter/flap dynamics
-- `REDACTED-aero` — Project aero parameters (teeter k=10000, d=1540)
 - FLAWS F212 addendum-2 (FL-L1990–L2028) — Solver velocity-motor path
 - FLAWS F217 (FL-L2135–L2145) — 200-iteration solver WORSE
 - FLAWS F234-F237 (FL-L2452–L2475) — Spin-up arc characterization

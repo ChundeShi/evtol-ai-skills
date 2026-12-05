@@ -48,14 +48,11 @@ u_total = u_lqr + u_nn(x)
 
 Control output `u`: rotor actuator commands (normalized thrust/torque).
 
-## REDACTED Compliance Note
 
-Per `AGENTS.md`, REDACTED mandates **100% NN Control** with LQR permitted only as a **low-authority safety layer** (concept.txt §8.5):
 - LQR activates only at tilt > 35° or NN confidence < 0.5
 - Weighted blending: `motor_cmd = 0.85 * nn_output + 0.15 * lqr_output`
 - LQR does NOT bypass the NN
 
-**Tension with autogyro.md recommendation**: autogyro.md recommends LQR as the **baseline** (primary) with NN as compensation. REDACTED inverts this — NN is primary, LQR is fallback. This is a deliberate architectural choice documented in `docs/team/DECISIONS.md` and `AGENTS.md`. The autogyro.md pattern becomes relevant when:
 1. The pure-NN approach repeatedly fails to stabilize (current state — flipping forward)
 2. Considering architecture redesign (would require team consensus per AGENTS.md)
 3. Designing the LQR safety layer — the LQR baseline pattern informs how to design a meaningful fallback
@@ -67,7 +64,6 @@ Per `AGENTS.md`, REDACTED mandates **100% NN Control** with LQR permitted only a
 3. **Always add saturation limits** on control output.
 4. **Hardware deployment**: quantize NN; safety fallback = disable NN compensation, revert to pure LQR when anomaly detected.
 
-## When This Skill Matters for REDACTED
 
 Invoke this skill when:
 - Diagnosing repeated NN-only instability (e.g., flipping forward, yaw runaway)
@@ -99,6 +95,4 @@ K, S, E = ct.lqr(A, B, Q, R)
 ## Reference
 
 - Source: `~/Downloads/autogyro.md` (external reference document)
-- REDACTED architecture: `docs/concept.txt` §2.1, §8.1, §8.5
-- REDACTED LQR design: `skills/rotorcraft-lqr-design/SKILL.md`, `rl/lqr_k_matrix.json`
 - Architecture decisions: `docs/team/DECISIONS.md`

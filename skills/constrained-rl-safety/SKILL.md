@@ -11,7 +11,6 @@ CPO (Constrained Policy Optimization): Achiam et al., ICML 2017
 Lagrangian SAC: Ha et al., CoRL 2020
 
 ## The Problem
-REDACTED has 10 post-hoc safety layers (P3-S1 through S10) that override the NN output. These are:
 - Training-deficiency patches (the NN didn't learn the behavior, so C++ patches it)
 - Conflicting with NN learning (the NN sees modified outputs, not its own)
 - Error-prone (11 revisions of P3-S8 without fixing pitch-flip)

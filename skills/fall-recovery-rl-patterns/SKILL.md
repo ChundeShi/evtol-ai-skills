@@ -1,9 +1,7 @@
 ---
 name: "fall-recovery-rl-patterns"
-description: "Fighting-robot fall-recovery RL (kip-up, tuck-and-roll, get-up sequences) from Unitree BeamDojo. Invoke when evaluating whether REDACTED could ever have a fall-recovery layer, or documenting the recovery gap for architecture decisions."
 ---
 
-# Fall Recovery RL Patterns (and the REDACTED Gap)
 
 ## Source
 Fighting-robot fall recovery (Unitree G1 "BeamDojo" framework, 2025-2026). Distilled from `~/Downloads/robot.txt`.
@@ -38,32 +36,21 @@ t = 700 ms:  Stable standing, resume fighting stance
 4. **Reward**: +1 for reaching standing pose, shaped by time-to-stand and stability-after-stand.
 5. **Domain randomization**: Vary floor friction, robot mass, motor strength so get-up works on any surface.
 
-## Why REDACTED Cannot Have This Layer
 
-The fighting-robot fall recovery depends on **four capabilities REDACTED lacks entirely**:
-
-| Capability | Fighting Robot | REDACTED | Consequence |
 |-----------|----------------|----------|-------------|
 | Limb tucking (reduce I) | Arms/legs fold → I drops 5× | Rotor blades rigid, fixed I | Cannot reduce angular inertia |
 | Ground contact for leverage | Hands/feet push against floor | No limbs; fuselage contacts ground | No leverage point |
-| Explosive joint torque | Hip extensor: 200 N·m in 50 ms | Rotor motor: limited by I=REDACTED·m² | Cannot generate recovery torque |
 | Thrust direction independence | Joints push in any direction | Rotor thrust locked to body frame | At inverted attitude, thrust points down (worsens) |
 
 ### The inverted-attitude thrust problem
-When REDACTED is inverted (roll or pitch >90°), the main rotor's thrust (body Z-axis) now points **downward** in the world frame. Spinning the rotor faster *pushes the craft into the ground*. This is the opposite of a fighting robot, where any joint can push in any direction regardless of body orientation.
 
-The only REDACTED "recovery" mechanism would be front-rotor differential thrust at extreme tilt — but:
 1. Front rotors are also body-frame-locked (thrust rotates with body).
 2. At 90° tilt, front-rotor thrust is vertical (body X = world Z), so differential thrust becomes a *yaw* torque, not a roll/pitch recovery torque.
 3. At 180° tilt (upside down), main rotor thrust is downward — full throttle accelerates the crash.
 
-**Conclusion**: REDACTED fall recovery is **physically infeasible** with the current airframe. This is an airframe-design constraint, not a control-algorithm gap.
-
-## What REDACTED CAN Train (Near-Flip Recovery)
 
 True fall recovery (from >60° tilt) is impossible. But **near-flip recovery** (from 15-45° tilt) may be trainable and is currently abandoned:
 
-| Tilt Range | Current REDACTED Behavior | Trainable? |
 |-----------|---------------------------|-----------|
 | 0-15° | NN controls, P3-S12 caps differential | ✅ Already trained (P3) |
 | 15-30° | NN controls, P3-S12 cap ramps down | ⚠️ Partially trained (cap may be too restrictive) |
@@ -78,14 +65,12 @@ Train a separate policy head (or separate policy) for the 20-45° tilt regime:
 - **Constraint**: main rotor must maintain RPM >20 (preserve lift during recovery)
 - **Action space**: full 5D (the NN must discover that at 30° tilt, the *main rotor* — not front rotors — is the primary recovery actuator, because front-rotor thrust has rotated partially into the lift direction)
 
-**Feasibility caveat**: This requires the REDACTED·m² rotor to *change direction* of thrust via body attitude change, which is slow. The recovery may take 2-5 s (vs fighting robot's 0.7 s). Whether the craft has enough altitude to survive this recovery is a separate question.
 
 ## When to Invoke This Skill
 - Deciding whether to add a fall-recovery layer (answer: no, physically infeasible)
 - Evaluating near-flip recovery (20-45°) as a trainable regime
 - Documenting the recovery gap for architecture review
 - Justifying hard termination at tilt>45° in reward shaping
-- Comparing REDACTED to other VTOL/autogyro systems that claim "upset recovery"
 - Reviewing whether P3-S1's 30° threshold should be a recovery trigger or a termination trigger
 
 ## The Architectural Decision
@@ -116,10 +101,8 @@ Given that true fall recovery is infeasible, the architecture must choose:
 - `fighting-robot-balance-hierarchy` — where fall recovery sits in the escalation (layer 3, the hardest)
 - `backdrivable-actuation-bandwidth` — the physical reason recovery is infeasible
 - `mpc-wbc-nn-hybrid-control` — WBC priority-1 (don't fall) is the prevention analog
-- `REDACTED-nn-protective-layers` — current P3-S1..S12 layers (prevention-only)
 
 ## References
 - `~/Downloads/robot.txt` — source material (fall-recovery timeline + BeamDojo)
 - Unitree BeamDojo framework — explicit fall-recovery RL training
 - 鲤鱼打挺 (kip-up) — biomechanical inspiration for fighting-robot get-up
-- REDACTED concept.txt §5.2 — autogyro curriculum (no fall-recovery phase; this skill documents the gap)

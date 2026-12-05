@@ -1,6 +1,5 @@
 ---
 name: "rl-domain-randomization-at-scale"
-description: "Fighting-robot DRL training at scale (millions of episodes, Isaac Gym/MuJoCo, aggressive domain randomization). Invoke when diagnosing REDACTED NN training failures, designing curriculum scale, or planning sim-to-real transfer."
 ---
 
 # RL Domain Randomization at Scale
@@ -9,13 +8,10 @@ description: "Fighting-robot DRL training at scale (millions of episodes, Isaac 
 Fighting-robot DRL training (Unitree G1 / BeamDojo framework, 2025-2026). Distilled from `~/Downloads/robot.txt`.
 
 ## Core Idea
-Fighting robots' DRL "instinct" layer works because of **two ingredients REDACTED's training lacks**: (1) training scale (millions of episodes), and (2) aggressive domain randomization (vary mass, friction, motor strength, latency).
 
 > "Millions of episodes in simulation (Isaac Gym / MuJoCo). Random external forces applied during training. Agent learns: 'When pushed like THIS, do THAT.' Domain randomization: vary mass, friction, motor strength, latency."
 
-## The Training Gap (REDACTED vs. Fighting Robot)
 
-| Dimension | Fighting Robot (G1) | REDACTED (current) | Gap Factor |
 |-----------|---------------------|--------------------|----|
 | Training episodes | Millions | ~25K steps (22 runs total) | ~100× |
 | Simulator | Isaac Gym (GPU-parallel) / MuJoCo | Custom Python env (8 SubprocVecEnv) | GPU-parallel missing |
@@ -27,7 +23,6 @@ Fighting robots' DRL "instinct" layer works because of **two ingredients REDACTE
 | Environments in parallel | Thousands (Isaac Gym) | 8 (SubprocVecEnv) | ~100-1000× |
 | Fall-recovery episodes | Explicit curriculum (BeamDojo) | None (flip = terminate) | ❌ Missing |
 
-## Why This Matters for REDACTED's NN Failures
 
 The SITL failures (2026-07-24: NN outputs saturated roll differential at level attitude) are consistent with **undertrained + under-randomized** policy:
 
@@ -54,12 +49,10 @@ The SITL failures (2026-07-24: NN outputs saturated roll differential at level a
 5. Total: millions of episodes → policy generalizes to real-world impacts
 ```
 
-## Mapping to REDACTED (Drawing-Board Actions)
 
 ### 1. Simulator: Move to GPU-parallel
 - **Current**: Custom Python env at 8 parallel workers. ~200K env-steps/hour.
 - **Fighting-robot**: Isaac Gym at thousands of envs. ~100M env-steps/hour.
-- **Action**: Evaluate Isaac Gym / Isaac Lab / Genesis for REDACTED env. The `aerial-gym-parallel` skill already references NTNU-ARL's GPU-parallel aerial simulator — investigate reuse.
 - **Why critical**: 100× throughput enables 100× more training in the same wall-clock, which is the difference between "saturated outputs" and "modulated outputs."
 
 ### 2. Domain randomization: Expand ranges
@@ -75,9 +68,6 @@ Current env anneals gust torque in after 500K steps. With only 25K-step runs, gu
 - **Action**: Move gust introduction earlier (e.g., 50K steps) and scale magnitude with curriculum phase. This mirrors fighting-robot "random external forces applied during training."
 
 ### 4. Explicit recovery curriculum (the BeamDojo lesson)
-Fighting robots explicitly train fall-and-get-up. REDACTED terminates on flip.
-- **For REDACTED**: True fall recovery is physically impossible (see `backdrivable-actuation-bandwidth`). BUT the *near-flip recovery* regime (tilt 30-60°) is trainable and currently untrained — P3-S1 v19 just zeroes differentials at 30°, abandoning the regime.
-- **Action (speculative)**: Add a P3.5 "near-flip recovery" curriculum phase that trains the NN to recover from 20-45° tilt using main-rotor thrust vectoring. This is the closest analog to fighting-robot fall recovery that REDACTED physics allows.
 
 ### 5. Training scale: 100× more
 - **Current**: 25K steps × 8 envs = 200K env-steps per run. Fighting robots: ~100M+ env-steps.

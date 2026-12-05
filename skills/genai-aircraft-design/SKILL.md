@@ -1,13 +1,10 @@
 ---
 name: "genai-aircraft-design"
-description: "Maps VAE/GAN/diffusion/transformers to REDACTED NN problems. Invoke when redesigning OOD detection, sim-to-real, curriculum trajectories, replacing the memoryless MLP, or fighting covariate shift in BC/DAgger."
 ---
 
-# Generative AI for Aircraft Design → REDACTED Mappings
 
 Distilled from Du, X. "Generative Artificial Intelligence in Aircraft Design Optimization,"
 *Processes* 2026, 14(4), 719 (DOI 10.3390/pr14040719). Maps the review's 4 methods × 4
-application areas onto concrete REDACTED NN-controller problems.
 
 ## The 4 GenAI Methods (quick reference)
 
@@ -24,7 +21,6 @@ application areas onto concrete REDACTED NN-controller problems.
 3. **Training facilitation** — data augmentation, physics-informed losses, curriculum bootstrapping.
 4. **Constraints handling** — differentiable/learned feasibility filters; keep optimization in the realistic manifold.
 
-## Mappings to REDACTED Problems (the useful part)
 
 ### 1. OOD detection → VAE reconstruction error (LOWEST-HANGING FRUIT)
 Current `mc_nn_control.cpp` §8.1 OOD layer uses a heuristic: count saturated obs channels
@@ -34,7 +30,6 @@ BC/teacher demonstrations). At runtime, recon error / negative log-likelihood �
 score. High NLL ⇒ NN is in unfamiliar state ⇒ reduce authority (same clamp interface, better signal).
 - Effort: small (3-layer encoder/decoder, ~10k params). Drop-in for the saturation counter.
 - Risk: must run at 50 Hz in C++ alongside ManualInference — keep latent dim ≤ 8.
-- See `REDACTED-nn-protective-layers` for the layer interface this replaces.
 
 ### 2. Covariate shift (current DAgger work) → GAN discriminator / diffusion augmentation
 `dagger_train.py` fights covariate shift by collecting NN-visited states + teacher relabel.
@@ -53,7 +48,6 @@ giving targeted adaptation instead of blanket randomization. Relevant only once 
 exists — premature now (no real flights yet). Park for post-first-flight.
 
 ### 4. Curriculum trajectories → diffusion / VAE latent interpolation (P1-P9 phases)
-`REDACTED_trajectories.py` currently hand-codes 8 segments. For richer curriculum:
 - **Diffusion** model over feasible (state, action) trajectories conditioned on phase → generates
   many valid 55s profiles with natural variation, expanding curriculum coverage.
 - **VAE** on trajectory space → interpolate between takeoff/cruise/land in a smooth latent,
@@ -94,8 +88,6 @@ context, directly addressing the same problem DAgger works around.
 - [ ] C++ ManualInference feasibility verified before training (TFLite Micro is broken).
 
 ## Cross-references
-- `REDACTED-nn-protective-layers` — the OOD layer this replaces/augments
 - `dagger_train.py`, `supervised_pretrain_pp1.py` — covariate-shift context
 - `curriculum-learning-robotics` — phase-gating for trajectory generation
-- `REDACTED-model-deploy` — ManualInference C++ constraints
 - `sac-training-deep-dive` — current NN architecture baseline

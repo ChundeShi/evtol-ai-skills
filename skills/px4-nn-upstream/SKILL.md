@@ -8,7 +8,6 @@ priority: critical
 `mc_nn_control.cpp` header cites @author Sindre Meyer Hegre and @author Welf Rehberg — this is the upstream repo. Every TFLite Micro crash, ManualInference workaround, and VecNormalize export issue has a peer-reviewed reference implementation here.
 
 ## Local Path
-`~/REDACTED/skills/px4-nn-upstream/repo/`
 
 ## Key Files to Compare
 

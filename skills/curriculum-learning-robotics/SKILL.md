@@ -7,9 +7,7 @@ priority: high
 
 # Curriculum Learning for Robotics RL
 
-## Why Curriculum Learning for REDACTED
 
-REDACTED's P1-P9 curriculum is not optional — it's required by the physics:
 - An autogyro CANNOT hover (needs forward speed for lift)
 - A compound gyroplane must master autorotation BEFORE powered flight
 - Each phase builds on the previous phase's learned skills
@@ -17,7 +15,6 @@ REDACTED's P1-P9 curriculum is not optional — it's required by the physics:
 
 ## Curriculum Design Patterns
 
-### 1. Phase Gating (REDACTED's approach)
 Each phase has a **gate** — a measurable criterion that must be met before advancing.
 
 | Phase | Gate | Metric |
@@ -76,7 +73,6 @@ Instead of manual phase definition, a teacher policy sets goals of increasing di
 | Self-paced learning | Agent proposes its own goals based on competence | When manual phase design is too slow |
 | Reverse curriculum | Start from goal state, gradually expand init distribution | When goal is well-defined but start is not |
 
-**For REDACTED**: Manual phase gating (P1-P9) is preferred because the physics dictates clear phase boundaries (ground → taxi → climb → cruise → descend → land). Automatic curriculum is a backup if manual phases fail.
 
 ## Sub-Phase Transition Strategies
 
@@ -99,20 +95,17 @@ Load checkpoint from previous phase as initialization for next phase.
 - Pro: Faster convergence than cold start
 - Con: May overfit to previous phase's reward landscape
 
-**REDACTED recommendation**: Soft transition with warm-start. Keep all previous reward terms, add new ones with ramp-up weight, initialize from previous phase checkpoint.
 
 ## Curriculum Anti-Patterns
 
 | Anti-Pattern | Why It Fails | Correct Approach |
 |---|---|---|
 | Skip phases | NN can't learn advanced skills without foundation | Master each phase before advancing |
-| Too many phases | Each transition risks catastrophic forgetting | 9 phases is reasonable for REDACTED |
 | No gates | Training continues without verification | Each phase must pass eval gate |
 | Reward only for current phase | Previous skills decay (catastrophic forgetting) | Retain all previous reward terms |
 | Cold-start every phase | Wastes learned representations | Warm-start from previous checkpoint |
 | Wide init from start | Overwhelming exploration space | Narrow init in early phases, widen progressively |
 
-## REDACTED P1-P9 Curriculum Reference
 
 See `docs/rl/phases.txt` for the full 9-phase specification and `docs/concept-note.txt` §5.2 for the autogyro curriculum rationale.
 
@@ -124,5 +117,4 @@ See `docs/rl/phases.txt` for the full 9-phase specification and `docs/concept-no
 ## Key Files
 - Phase spec: `docs/rl/phases.txt`
 - Concept note §5.2: `docs/concept-note.txt`
-- Training env: `rl/REDACTED_env/heli_1seat_env.py`
 - Training script: `rl/scripts/train_sac.py`

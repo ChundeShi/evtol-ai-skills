@@ -1,6 +1,5 @@
 ---
 name: "mpc-wbc-nn-hybrid-control"
-description: "Three-paradigm control stack (MPC strategist + WBC coordinator + DRL instinct) from fighting robots. Invoke when re-evaluating REDACTED's NN-only architecture, designing hybrid control, or going back to drawing board for control architecture."
 ---
 
 # MPC + WBC + NN Hybrid Control Stack
@@ -64,13 +63,7 @@ Perception (30-60 Hz)
 | Contact-rich recovery | ✅ learned | ❌ can't model | ❌ no learning | ✅ NN provides |
 | Real-time (1 kHz) | ❌ too slow | ⚠️ marginal | ✅ QP is fast | ✅ layered rates |
 
-## Mapping to REDACTED — Why NN-Only Is Insufficient
 
-REDACTED's current architecture is **NN-only**: the 5-element RPM vector is the sole output, with safety layers (P3-S1, P3-S8, P3-S12) acting as clamps. This is equivalent to a fighting robot with only the DRL layer and no MPC or WBC.
-
-### What REDACTED is missing
-
-| Fighting-Robot Layer | REDACTED Equivalent | Gap |
 |----------------------|---------------------|-----|
 | DRL instinct (50-100 Hz) | NN policy (50 Hz) | ✅ Present (but undertrained — see `rl-domain-randomization-at-scale`) |
 | MPC strategist (100-500 Hz, horizon) | **NONE** | ❌ No forward planning. NN is purely reactive. Cannot trade off "abort maneuver vs. continue" explicitly. |
@@ -85,9 +78,7 @@ SITL 2026-07-24: NN outputs saturated roll differential (a1=-1, a3=+1) at level 
 - Evaluating whether to add an MPC or WBC layer alongside the NN
 - Designing priority hierarchies for safety layers (QP formulation vs. sequential clamps)
 - Reviewing why NN-only fails to satisfy hard constraints
-- Comparing REDACTED architecture to other aerospace NN-control systems
 
-## Actionable Patterns for REDACTED (Drawing-Board Exploration)
 
 ### Option 1: Add WBC-equivalent (QP priority resolver)
 Replace the chain of safety clamps (P3-S7→S8→S12→S1) with a single QP:
@@ -100,7 +91,6 @@ subject to priority-1: tilt dynamics stay safe        // hard
 ```
 - **Pro**: Mathematically guarantees priority-1 (don't fall) is never violated for feasibility.
 - **Pro**: Eliminates the "clamp fires too late" problem — QP solves simultaneously.
-- **Con**: Requires a dynamics model for the constraint Jacobian. REDACTED has one (SDF + env), but it's non-trivially coupled (5→6 underactuation).
 - **Reference**: PX4's `control_allocator` is already a QP — could be extended rather than built from scratch.
 
 ### Option 2: Add MPC-equivalent (rolling horizon)
@@ -114,12 +104,10 @@ if MPC predicts tilt > 15° in 500 ms with current NN command:
 - **Reference**: `drl-flight-control` skill Ref 7 (Citation 500) uses inner/outer MPC-like decomposition.
 
 ### Option 3: Keep NN-only but fix training (least disruptive)
-The fighting-robot DRL layer works *because* it was trained for millions of episodes with domain randomization. REDACTED's NN was trained for ~25K steps with no randomization (see `rl-domain-randomization-at-scale`). The NN-only architecture might work if training matched fighting-robot scale — but the 22-run history suggests the 5→6 coupling is too hard to learn from scratch.
 - **Recommendation**: Try this *first* (cheapest), fall back to Option 1 or 2 if it fails again.
 
 ## Related Skills
 - `fighting-robot-balance-hierarchy` — the disturbance-escalation pattern this stack implements
-- `rl-domain-randomization-at-scale` — why the DRL layer works for fighting robots but not yet for REDACTED
 - `backdrivable-actuation-bandwidth` — the actuator-bandwidth constraint that limits which paradigm can run
 - `drl-flight-control` — existing aerospace DRL references (Citation 500 inner/outer loop)
 - `px4-control-allocator` — existing PX4 QP that could become the WBC-equivalent

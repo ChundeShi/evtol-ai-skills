@@ -1,6 +1,5 @@
 ---
 name: evtol-transition-rl
-description: RL + adaptive control for eVTOL transition flight (rotor→wing lift), addressing strong aero coupling and disturbances during takeoff/climb transition. Directly applicable to REDACTED's ground-taxi→airborne-climb pitch/roll transition problem.
 ---
 
 # eVTOL Transition Flight RL Control
@@ -26,7 +25,6 @@ coupling and disturbances. RL (high-level decisions) + adaptive control
 - **Multi-agent SAC**: independent SAC modules per control channel with
   custom rewards
 
-## Application to REDACTED (iter183+)
 Our takeoff transition: ground taxi (pitch -35°) → level pitch → lift-off →
 climb. The vehicle lifts off (alt 1m) but rolls to 44° during the climb.
 

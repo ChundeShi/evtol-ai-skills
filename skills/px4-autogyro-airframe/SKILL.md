@@ -7,7 +7,6 @@ priority: medium
 
 ## Context
 
-PX4 ships two canonical autogyro airframes, maintained by ThunderFly s.r.o. (Roman Dvorak). These are the **only official PX4 autogyro configurations** — a working reference for how autogyros are wired, mixed, and tuned inside PX4. REDACTED's 5230 is a compound gyroplane (hybrid), but patterns from these configs apply directly.
 
 **Critical difference**: PX4 autogyros use the **fixed-wing control stack** (`rc.fw_defaults`), NOT the multicopter stack. Rotor head tilt servos provide control, not differential thrust.
 
@@ -65,8 +64,6 @@ param set-default PWM_MAIN_TIM2  50
 ```
 
 **Tuning notes**:
-- `FW_P_LIM_MIN=-5°` is critical — excessive nose-down pitch unloads the rotor, causing RPM decay. REDACTED's NN should respect this even without explicit limits.
-- `FW_AIRSPD_MIN=7 m/s` is aggressive for the Auto-G2. REDACTED is heavier (216 kg vs ~5 kg) — expect higher stall speed.
 - `FW_PR_I=0.02` is the starting pitch rate I gain. Tune in STABILIZED before AUTO.
 - Rotor head servos at 50 Hz (standard for RC servos).
 
@@ -81,28 +78,19 @@ Uses **fixed-wing flight mode set**, shaped by autogyro physics:
 | POSITION | Stabilized + altitude/airspeed hold + GPS ground-track. Safest cruise mode. |
 | AUTO / MISSION | Via FW navigator. Takeoff needs prerotator + ground roll or hand launch. |
 
-## Borrowing for REDACTED (ADR-065, Oct 13 2026)
 
 User directive: traditional control as the certifiable BASELINE, NN as
 fault-tolerance supplement. TF-G2 is the canonical autorotation reference.
 
-**What REDACTED borrows from TF-G2 / Auto-G2:**
 - Autorotation equilibrium model (inflow ratio λ, induced velocity, rotor as
-  free-state aero — the CONST/CONST/CONST AutorotationMotorPlugin params)
 - Teeter hinge dynamics (spring/damper, flap response — passive, driven by
-  body rates via precession; REDACTED's gimbal is fixed-pitch, ±10°)
 - Auto-Mode PID cascade pattern (ADR-065 A-01): airspeed→attitude→thrust,
   gated on vx>8 m/s, pitch ref clamped [-5°, +15°] (TF-G2 lesson: excessive
   nose-down unloads the rotor → RPM decay)
-- `FW_AIRSPD_MIN`-style airspeed floors — REDACTED is heavier, expect higher
   stall speed; re-derive, don't copy the 7 m/s value
 
-**What REDACTED does NOT borrow:**
-- Fixed-wing control surfaces (aileron/elevator/rudder) — REDACTED has NONE
   (AGENTS.md §4 rotor-role separation; control is front-rotor RPM differential)
-- Rotor head tilt servos — TF-G2 tilts the whole head for control; REDACTED's
   gimbal is PASSIVE (no commanded disc-tilt channel)
-- Forward propulsion propeller — REDACTED uses 4 front rotors along body X
 - PX4 fixed-wing airframe mixer (`rc.fw_defaults`) — Powered-Mode NN path has
   no mixer (AGENTS.md §2.1)
 

@@ -1,11 +1,9 @@
 ---
 name: sac-training-deep-dive
-description: SAC (stable-baselines3) training deep knowledge for REDACTED — VecNormalize management, replay buffer, entropy tuning, reward scaling, hyperparameter sensitivity, ep_len_mean diagnostics, observation normalization. Invoke when training fails to converge, diagnosing ep_len_mean trends, or tuning SAC hyperparameters.
 trigger: editing train_sac.py, heli_1seat_env.py reward/init, VecNormalize issues, ep_len_mean flat/declining, reward scaling, entropy collapse, training convergence diagnosis
 priority: high
 ---
 
-# SAC Training Deep Dive for REDACTED
 
 ## Current SAC Configuration
 
@@ -50,7 +48,6 @@ VecNormalize wraps the training env to normalize observations and optionally rew
 
 ## Reward Design Patterns
 
-### Additive Decomposition (REDACTED convention)
 ```python
 r_total = r_name1 + r_name2 + r_name3  # Each documented as r_<name> = <formula> # <purpose>
 ```
@@ -81,10 +78,8 @@ r_total = r_name1 + r_name2 + r_name3  # Each documented as r_<name> = <formula>
 
 ## Training Run Protocol
 
-1. Verify env↔C++ parity (`python loop/REDACTED_loop.py parity-check`)
 2. Read concept-note.txt and phases.txt for current phase spec
 3. Modify only `heli_1seat_env.py` for phase-specific init/reward/termination
-4. Run `python scripts/train_sac.py` (or `python loop/REDACTED_loop.py train --phase P1`)
 5. Check `ep_len_mean` trend — if flat or declining after 50K steps, STOP and diagnose
 6. If converged, convert checkpoint → TFLite → C++ (3-step pipeline)
 7. Test in SITL
@@ -101,7 +96,6 @@ r_total = r_name1 + r_name2 + r_name3  # Each documented as r_<name> = <formula>
 
 ## Key Files
 - Training script: `rl/scripts/train_sac.py`
-- Training env: `rl/REDACTED_env/heli_1seat_env.py`
 - VecNormalize: stored alongside checkpoint as `*_vecnormalize.pkl`
 - Convert: `rl/scripts/convert_surgery.py`
 - Generate C++: `rl/scripts/gen_control_net.py`

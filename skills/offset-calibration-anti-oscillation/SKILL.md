@@ -34,12 +34,8 @@ Key insight: the calibration is **per-physical-unit**. Two identical robots
 will have different offset values because their screws, servo horns, and
 encoder magnets are mounted with slightly different tolerances.
 
-## REDACTED Application: Hover RPM Offset
-
-### The "Offset" in REDACTED
 
 The altitude LQR tracks around `_alt_omega_hover` (hover RPM reference).
-This is REDACTED's analog of the StackForce servo offset:
 
 ```
 Altitude LQR:  main_cmd = Omega_hover + dCmd
@@ -57,7 +53,6 @@ rotor is over/under speed when it's actually at the correct hover RPM.
 | Env rotor init (reset) | YES (`sqrt(mass*g/ct)`) | Correct — rotor starts at true hover |
 | Env LQR reference (`_alt_omega_hover`) | **NO** (fixed 30.0) | **WRONG** — LQR tracks wrong reference |
 | Env rate-limiter reset | **NO** (fixed 30.0) | **WRONG** — starts at wrong reference |
-| C++ LQR reference (`ALT_OMEGA_HOVER`) | NO (fixed 30.0) | OK for SITL (fixed mass=REDACTED25) |
 
 ### Causal Chain
 
@@ -67,7 +62,6 @@ rotor is over/under speed when it's actually at the correct hover RPM.
    - LQR commands `main_cmd = 30.0 - 1.477*1.4 = 27.93` (REDUCES thrust)
    - Aircraft descends → NN learns `vz_ref > 0` bias to compensate
 
-2. **SITL** (mass=REDACTED25kg, true hover=30.0):
    - No offset needed — LQR reference is correct
    - But NN has learned a `vz_ref > 0` bias from training
    - LQR increases RPM above hover → climbs → NN over-corrects → **oscillation**
@@ -85,7 +79,6 @@ dOmega = omega - self._alt_omega_hover_per_env  # mass-conditional
 main_cmd_raw = self._alt_omega_hover_per_env + dCmd
 ```
 
-C++ stays at 30.0 (correct for fixed SDF mass REDACTED25 kg → hover=30.0).
 
 This eliminates the training/deployment mismatch — the analog of StackForce
 calibrating each robot's servo offsets individually.
@@ -95,7 +88,6 @@ calibrating each robot's servo offsets individually.
 The StackForce pattern applies to ANY control reference that's assumed-fixed
 but varies with physical parameters:
 
-| Offset Type | REDACTED Example | Varies With | Fix |
 |-------------|------------------|-------------|-----|
 | Hover RPM | `_alt_omega_hover` | mass | `sqrt(mass*g/ct)` per-env |
 | Front rotor trim | `front_trim_rad_s` | COM x-position | Compute from per-env COM |
@@ -139,9 +131,7 @@ When over-control/oscillation is observed:
 
 - `two-wheeled-leg-rough-terrain` — the LQR inner-loop pattern; this skill
   handles the offset-calibration detail that makes the LQR track correctly.
-- `REDACTED-aero` — provides the physics constants (ct, mass, g) used to
   compute the correct hover RPM offset.
-- `REDACTED-parity-table` — env/C++/SDF parameter parity; offset values
   must be consistent across all three.
 - `loop-engineering` — the diagnostic checklist fits into the Reflect phase
   of a debug loop when oscillation is the failure mode.
@@ -152,5 +142,4 @@ When over-control/oscillation is observed:
   https://wiki.seeedstudio.com/stackforce_mini_wheeled_legged_robot/#1-modify-offset-values
 - StackForce open-source code: https://gitee.com/StackForce/bipedal_wheeled_robot
 - `~/Downloads/log4.txt` — two-wheeled-leg NN control & rate-limiting research
-- REDACTED implementation: `rl/REDACTED_env.py` (`_alt_omega_hover`, `_alt_lqr_track`),
   `PX4-Autopilot/src/modules/mc_nn_control/mc_nn_control.cpp` (`ALT_OMEGA_HOVER`)

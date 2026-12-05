@@ -30,7 +30,6 @@ Drafting Chinese patent application documents (发明专利 / 实用新型).
 - Disclose NN architecture, weights, training curriculum, normalization stats
 - Claim features that don't exist in the implementation (e.g. LQR if not deployed)
 - Use "神经网络" (neural network) in independent claims — use "自适应控制模块"
-- Include the craft name "REDACTED" or "REDACTED" in the specification
 
 ### Claim hierarchy
 - **Independent claim 1 (product)**: the airframe configuration

@@ -3,12 +3,10 @@ name: "aircraft-design-oer"
 description: >
   Aircraft conceptual design methodology from HOOU Aircraft Design OER,
   TU Delft AE1110, and Raymer's sizing framework. Use when (a) performing
-  top-level sizing/synthesis for REDACTED or derivative designs, (b) running
   Computational Engineering campaigns that need a requirements→sizing→analysis
   input framework, (c) evaluating design trade-offs (MTOM vs endurance vs
   authority), or (d) validating that Source-2 CE parameters are consistent
   with first-principles sizing. Complements computational-engineering
-  (parameter optimization) and REDACTED-china-certification (Source-1 bounds).
   NOT for flight control, RL training, or SITL debugging.
 ---
 
@@ -25,7 +23,6 @@ description: >
 - Parameter optimization within an existing design (use `computational-engineering`).
 - Flight control tuning, RL training, reward shaping.
 - SITL/Gazebo debugging.
-- Regulatory compliance checking (use `REDACTED-china-certification` or `easa-scvtol-certification`).
 
 ## Conceptual Design Flow (Raymer / HOOU)
 
@@ -49,13 +46,11 @@ Optimization Loop (iterate until convergence)
 
 ### Step 1: Mission Requirements Definition
 
-For REDACTED (1-seat compound gyroplane):
 
 | Requirement | Value | Source |
 |-------------|-------|--------|
 | Payload | 85 kg (1 pilot) | AGENTS.md L3 |
 | Endurance | TBD (battery-limited) | CE campaign needed |
-| Max speed | <27.7 m/s (CCAR-91) | REDACTED-china-certification |
 | Hover capability | Yes (powered mode) | concept.txt §4 |
 | Autorotation landing | Yes (unpowered fallback) | concept.txt §5.2 |
 | Takeoff distance | Vertical or short runway | concept.txt §5.4 |
@@ -75,14 +70,11 @@ For electric rotorcraft (statistical fractions from X-57 / eVTOL literature):
 - Systems (avionics, wiring, sensors): 5-8%
 - Battery: 25-35% (the dominant variable)
 
-**REDACTED check:** MTOM = REDACTED25 kg, empty ≈ REDACTED kg (FLAWS FL-L77686).
-Structure fraction = REDACTED/REDACTED25 = 53.4% — reasonable for a prototype with heavy rotor hub/gimbal.
 
 ### Step 3: Constraint Analysis
 
 #### Thrust Loading (T/W)
 
-| Condition | Required T/W | REDACTED Actual | Margin |
 |-----------|-------------|-----------------|--------|
 | Hover | 1.0 | 1.0 at Ω=23.29 | Exact |
 | Max climb | 1.2 | 1.2 at Ω=25.5 | Exact (AGENTS.md L91) |
@@ -95,7 +87,6 @@ Structure fraction = REDACTED/REDACTED25 = 53.4% — reasonable for a prototype 
 DL = W / (π R²) = 1790 / (π × 6²) = 15.8 N/m²
 ```
 
-Typical autogyro disk loading: 10-25 N/m² → **REDACTED is in range**.
 
 ### Step 4: Propulsion Sizing
 
@@ -134,7 +125,6 @@ P_front = 4 × 159 N × 250 rad/s × (moment arm efficiency)
 | Autorotation sink rate < safe | v_sink < 5 m/s | Verify with sim |
 | Yaw authority > disturbance | Mz_avail > Mz_disturb | ✅ Gate-0 (FL-L895) |
 
-## Application to REDACTED CE Campaigns
 
 The `computational-engineering` skill optimizes individual parameters (y_arm, ct, teeter k/d). This skill provides the **top-level framework** that CE campaigns plug into:
 
@@ -159,7 +149,6 @@ This analysis provides the **bounds** for a CE campaign to optimize within.
 
 ## Cross-references
 - `computational-engineering` — Parameter-level optimization (Source 2)
-- `REDACTED-china-certification` — Source-1 regulatory bounds
 - `easa-scvtol-certification` — International airworthiness standards
 - `dep-distributed-electric-propulsion` — DEP sizing and redundancy
 - `rotorcraft-aero-effects` — Aero effects checklist for fidelity assessment

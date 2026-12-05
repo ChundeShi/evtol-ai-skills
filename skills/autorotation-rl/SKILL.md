@@ -1,6 +1,5 @@
 ---
 name: autorotation-rl
-description: RL for helicopter/gyrocopter autorotation descent trajectory generation. Reference: SAE 2026 paper showing RL autorotation glide paths rival optimal control solutions — applicable to REDACTED's main rotor autorotation (CONST/CONST) and emergency descent.
 ---
 # Autorotation RL
 
@@ -12,8 +11,6 @@ optimal control (OCP) solutions — viable real-time alternative.
 RL can learn the autorotation glide path (rotor freewheeling, no powered
 rotor) as a trajectory optimization problem, in real time.
 
-## Application to REDACTED
-- Main rotor uses AutorotationMotorModel (CONST=5.62, CONST=11.24, CONST=1.987)
 - The descend/land phases are autorotation-relevant (rotor providing lift
   from descent airflow: airflow = forward_speed + descent_rate)
 - The NN could learn the optimal descent glide path rather than a fixed

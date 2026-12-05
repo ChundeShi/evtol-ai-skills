@@ -1,23 +1,18 @@
 ---
 name: rotorcraft-aero-effects
-description: The aerodynamic effects checklist for rotorcraft simulation — parasitic drag, rotor drag, blade flapping, induced drag, translational lift/drag, BEMT. Reference for which aero effects REDACTED's env/SDF capture and which are neglected. Includes tool refs (ExBEMT, FLOWUnsteady, RotorPy).
 trigger: aero effects checklist, BEMT, parasitic drag, induced drag, translational lift, blade element, simulation fidelity
 priority: medium
 ---
 
 ## Context
 
-A checklist of rotorcraft aerodynamic effects, mapped to what REDACTED's
 env/SDF model and what is neglected. Use before changing physics fidelity
 (e.g., mixed-fidelity LoFi env) or when diagnosing sim-to-real gaps.
 
 ## The aero effects checklist (RotorPy / standard rotorcraft)
 
-| Effect | Formula (typical) | REDACTED modeled? |
 |--------|-------------------|-------------------|
 | Parasitic drag (airframe) | ½ρV²·Cd·A (∝ V²) | ❌ NOT in env/SDF |
-| Rotor drag (autorotation) | CONST·Ω² (∝ V·Ω) | ✅ (CONST=5.62) |
-| Rotor driving torque | CONST·V·Ω | ✅ (CONST=11.24) |
 | Main rotor lift | ct·Ω² | ✅ (ct=1.987) |
 | Front rotor thrust | ct_f·u·|u| (∝ u²) | ✅ (ct_f=0.00254, ±159N) |
 | Translational lift | lift increases with forward V | ❌ (env has no inflow model) |
@@ -51,10 +46,8 @@ physics-consistency check for the parity table.
   post-stall, Pitt-Peters dynamic inflow
 - **FLOWUnsteady** (byuflowlab/FLOWUnsteady) — variable-fidelity unsteady
   aero + aeroacoustics (free-wake to LES)
-- **RotorPy** (cloned at ~/REDACTED/template/rotorpy) — batched sim with the
   full effects checklist (the reference implementation)
 
-## Apply to REDACTED
 
 1. **Add parasitic drag to the env** for cruise fidelity: F_drag =
    -0.5·ρ·V²·Cd·A in body X (a single scalar term, easy parity with SDF if
@@ -70,7 +63,5 @@ physics-consistency check for the parity table.
 ## Cross-references
 
 - `autogyro-rotor-aero` — autorotation rotor dynamics
-- `REDACTED-aero` — REDACTED parameters
-- `REDACTED-parity-table` — env↔SDF↔C++ parity
 - `mixed-fidelity-rl` — LoFi/HiFi effect selection
 - `system-identification` — model match error tracking

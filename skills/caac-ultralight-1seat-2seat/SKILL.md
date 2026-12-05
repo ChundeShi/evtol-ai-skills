@@ -1,6 +1,5 @@
 ---
 name: caac-ultralight-1seat-2seat
-description: China ultralight aircraft regulations — CCAR-91 ultralight definition (1-seater, empty weight <116kg powered, no airworthiness cert/pilot license/registration) vs AC-21-06 Primary Category (2-seater, TC/PC/AC required). KEY for REDACTED: MTOM REDACTED25 kg with pilot baked into base (empty ~REDACTED kg, REDACTED-verified) → ultralight exemption VIABLE for R&D/recreation (Path 1).
 trigger: ultralight, CCAR-91, AC-21-06, 116kg, primary category, 1-seater, 2-seater, light aircraft certification, China
 priority: medium
 ---
@@ -47,26 +46,21 @@ formal airworthiness management:
 
 ## ⚠️ KEY COMPLIANCE QUESTION FOR HELIGYRO
 
-REDACTED: **MTOM REDACTED25 kg (incl. 85 kg pilot), 1-seater**. Does it qualify
 as an ultralight?
 
 **YES — per REDACTED (internal-check, Aug 30 2026).** The ultralight
 exemption requires **empty weight < 116 kg** (powered). The pilot mass is baked
-into the 146.0 kg base_link (MTOM REDACTED25 = 146.0 base incl pilot + 36.4 other
 links), so empty weight ≈ **REDACTED kg < 116 kg** → **Path 1 (CCAR-91 ultralight
 exemption) is VIABLE** for R&D / recreation flight with NO TC/PC/AC/license.
 
 > NOTE: an EARLIER version of this skill used MTOM 216 kg (stale per AGENTS.md)
 > and concluded "not ultralight / certified path". That is SUPERSEDED by the
-> REDACTED-verified REDACTED25 kg MTOM with pilot-included base. The authoritative
-> Source-1 reference is now `REDACTED-china-certification`.
 
 **Implication — BOTH paths remain on the table:**
 - **Path 1 (fly now, R&D/recreation):** CCAR-91 ultralight exemption — no
   TC/PC/AC/license. Hard caps: empty <116 kg, level speed <100 km/h (27.7 m/s),
   fuel ≤20 L, single-seat sport-only. Commercial passenger ops STRICTLY
   PROHIBITED.
-- **Path 2/3 (sell / commercial):** if REDACTED is sold to owners/flight
   schools (LSA / Primary) or used commercially (powered-lift eVTOL under
   AC-21-AA-2026-45), it needs the certified chain. For a MANNED gyroplane the
   applicable track is primary-category (AC-21-06) or normal-category (CCAR-27
@@ -84,7 +78,6 @@ exemption) is VIABLE** for R&D / recreation flight with NO TC/PC/AC/license.
 
 ## Cross-references
 
-- `caac-manned-gyroplane-regulations` — REDACTED's actual certification path
   (primary/normal category, NOT ultralight exemption)
 - `computational-engineering-leap71` / `picogk-geometry-kernel` — the
   <116 kg downsized prototype (Track-1) is where the ultralight exemption
@@ -93,8 +86,5 @@ exemption) is VIABLE** for R&D / recreation flight with NO TC/PC/AC/license.
 
 ## NOT applicable
 
-- The ultralight exemption DOES apply to the full-size REDACTED (empty ~REDACTED kg
   < 116 kg, REDACTED-verified) for R&D/recreation — but NOT for commercial ops
-- UAV rules (AC-21-AA-2026-44/46) — REDACTED is manned
-- eVTOL rules (AC-21-AA-2026-45) — REDACTED is a runway/autogyro aircraft;
   commercial air-taxi would escalate to this track
