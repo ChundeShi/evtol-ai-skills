@@ -120,7 +120,6 @@ P_front = 4 × 159 N × 250 rad/s × (moment arm efficiency)
 |-------|---------|---------------|
 | Hover power < motor rating | P_shaft < P_motor_max | ✅ (verify motor spec) |
 | Battery energy > mission energy | E_batt > P_avg × t_mission | CE campaign |
-| Empty weight < regulatory limit | W_empty < 116 kg (CCAR-91) | ✅ (REDACTED kg) |
 | Max speed < regulatory limit | V_max < 27.7 m/s | CE campaign |
 | Autorotation sink rate < safe | v_sink < 5 m/s | Verify with sim |
 | Yaw authority > disturbance | Mz_avail > Mz_disturb | ✅ Gate-0 (FL-L895) |

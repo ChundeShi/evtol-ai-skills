@@ -8,7 +8,7 @@ priority: medium
 
 aboard, per AGENTS.md; 216 kg was stale). This determines the applicable
 Chinese regulations. For R&D/recreation, the CCAR-91 ultralight exemption also
-applies (empty ~REDACTED kg < 116 kg, REDACTED-verified) — see
+applies (empty ~REDACTED kg < 116 kg, ) — see
 
 | Candidate classification | Applies? | Why |
 |--------------------------|----------|-----|

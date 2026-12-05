@@ -48,7 +48,7 @@ formal airworthiness management:
 
 as an ultralight?
 
-**YES — per REDACTED (internal-check, Aug 30 2026).** The ultralight
+**YES — verified against the applicable empty-weight cap.** The ultralight
 exemption requires **empty weight < 116 kg** (powered). The pilot mass is baked
 links), so empty weight ≈ **REDACTED kg < 116 kg** → **Path 1 (CCAR-91 ultralight
 exemption) is VIABLE** for R&D / recreation flight with NO TC/PC/AC/license.
@@ -86,5 +86,5 @@ exemption) is VIABLE** for R&D / recreation flight with NO TC/PC/AC/license.
 
 ## NOT applicable
 
-  < 116 kg, REDACTED-verified) for R&D/recreation — but NOT for commercial ops
+  < 116 kg, ) for R&D/recreation — but NOT for commercial ops
   commercial air-taxi would escalate to this track
